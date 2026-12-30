@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlace de WhatsApp con mensaje | Útiles de Emevedé</title>
+<meta name="description" content="Creá un enlace que abre WhatsApp con tu número y un mensaje ya escrito. Corrige celulares uruguayos y funciona sin registro.">
+<link rel="canonical" href="https://utiles.emevede.com/whatsapp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Útiles de Emevedé">
+<meta property="og:title" content="Enlace de WhatsApp con mensaje">
+<meta property="og:description" content="Creá un enlace que abre WhatsApp con tu número y un mensaje ya escrito. Corrige celulares uruguayos y funciona sin registro.">
+<meta property="og:url" content="https://utiles.emevede.com/whatsapp/">
+<meta property="og:image" content="https://utiles.emevede.com/img/redes/whatsapp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enlace de WhatsApp con mensaje">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/utiles.css">
+<script type="module" src="/js/whatsapp.js"></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="arriba">
+<div class="caja">
+<a href="https://emevede.com"><img src="/img/logotipo.svg" alt="Emevedé" width="118" height="24"></a>
+<a href="/">Herramientas</a>
+</div>
+</header>
+<main id="principal">
+<div class="apertura">
+<div class="caja">
+<h1>Enlace de WhatsApp con mensaje</h1>
+<p class="entrada">Quien lo toca abre una conversación con tu número y el mensaje ya escrito. No hace falta que te agende.</p>
+</div>
+</div>
+<section class="seccion">
+<div class="caja mesa">
+<div>
+<noscript><p class="aviso"><strong>Hace falta JavaScript</strong>Esta herramienta funciona dentro de tu navegador. Activá JavaScript para usarla.</p></noscript>
+<form id="datos" novalidate autocomplete="off">
+<div class="campo">
+<label for="telefono">Número de WhatsApp</label>
+<p class="ayuda" id="telefono-ayuda">Celular uruguayo: 09X XXX XXX. De otro país: con + y el código.</p>
+<input type="tel" id="telefono" name="telefono" aria-describedby="telefono-ayuda telefono-error" >
+<p class="error" id="telefono-error" data-campo="telefono"></p>
+</div>
+<div class="campo">
+<label for="mensaje">Mensaje que ya aparece escrito <span class="opcional">(opcional)</span></label>
+<p class="ayuda" id="mensaje-ayuda">Por ejemplo: Hola, quiero consultar por un pedido.</p>
+<textarea id="mensaje" name="mensaje" aria-describedby="mensaje-ayuda mensaje-error" ></textarea>
+<p class="error" id="mensaje-error" data-campo="mensaje"></p>
+</div>
+<div class="grupo">
+<div class="acciones"><button class="boton" type="submit">Crear el enlace</button></div>
+<p class="nota">Lo que escribís no sale de tu equipo.</p>
+</div>
+</form>
+</div>
+<div>
+<p class="espera" id="espera">El enlace aparece acá.</p>
+<div class="resultado" id="resultado" hidden>
+<h2 id="titulo-resultado" tabindex="-1">Tu enlace</h2>
+<p class="salida" id="salida"></p>
+<p id="numero"></p>
+<ul id="avisos" hidden></ul>
+<div class="acciones">
+<button class="boton claro" type="button" id="copiar">Copiar el enlace</button>
+<button class="boton claro" type="button" id="al-qr">Hacer un código QR</button>
+</div>
+<p>Mandátelo y abrilo antes de publicarlo. No comprobamos que el número tenga WhatsApp.</p>
+</div>
+</div>
+</div>
+</section><section class="seccion">
+<div class="caja prosa">
+<h2>Por qué falla un enlace de WhatsApp</h2>
+<p>Casi siempre es el número. WhatsApp lo pide con el código de país, sin el cero, sin signos y sin espacios. Un 09X XXX XXX uruguayo se escribe 598 9X XXX XXX. Esta herramienta lo acomoda sola.</p>
+<h2>Un mensaje que ayuda a contestar</h2>
+<ul>
+<li>Escribilo como si hablara tu cliente: «Hola, quiero consultar por…».</li>
+<li>Usá uno distinto para cada lugar. Así sabés si vino del sitio, de Instagram o de un cartel.</li>
+<li>Quien escribe puede cambiarlo o borrarlo antes de enviarlo.</li>
+</ul>
+<p class="nota">Formato: <a href="https://faq.whatsapp.com/5913398998672934/?locale=es_LA">ayuda de WhatsApp sobre clic para chatear</a>. Consultada el 30 de diciembre de 2026.</p>
+</div>
+</section>
+<section class="cierre" aria-labelledby="cierre">
+<div class="caja">
+<h2 id="cierre">¿Recibís más mensajes de los que podés contestar?</h2>
+<p>Contanos qué te preguntan más y te proponemos qué resolver desde tu sitio. Te respondemos en un día hábil.</p>
+<a class="boton claro" href="mailto:soporte@emevede.com?subject=Consulta%20desde%20%C3%9Atiles">Escribir a soporte@emevede.com</a>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="caja">
+<a href="/privacidad/">Privacidad</a>
+<a href="https://github.com/emevede/utils-emevede">Código abierto</a>
+</div>
+</footer>
+</body>
+</html>

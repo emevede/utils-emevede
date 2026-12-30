@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de códigos QR | Útiles de Emevedé</title>
+<meta name="description" content="Creá un código QR para una dirección, un texto, el Wi-Fi o WhatsApp. En SVG y PNG para imprimir, gratis y sin registro.">
+<link rel="canonical" href="https://utiles.emevede.com/qr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Útiles de Emevedé">
+<meta property="og:title" content="Generador de códigos QR">
+<meta property="og:description" content="Creá un código QR para una dirección, un texto, el Wi-Fi o WhatsApp. En SVG y PNG para imprimir, gratis y sin registro.">
+<meta property="og:url" content="https://utiles.emevede.com/qr/">
+<meta property="og:image" content="https://utiles.emevede.com/img/redes/qr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Generador de códigos QR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/utiles.css">
+<script type="module" src="/js/qr.js"></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="arriba">
+<div class="caja">
+<a href="https://emevede.com"><img src="/img/logotipo.svg" alt="Emevedé" width="118" height="24"></a>
+<a href="/">Herramientas</a>
+</div>
+</header>
+<main id="principal">
+<div class="apertura">
+<div class="caja">
+<h1>Generador de códigos QR</h1>
+<p class="entrada">Para una dirección, un texto, el <span class="junto">Wi-Fi</span> o WhatsApp. Se descarga listo para imprimir.</p>
+</div>
+</div>
+<section class="seccion">
+<div class="caja mesa">
+<div>
+<noscript><p class="aviso"><strong>Hace falta JavaScript</strong>Esta herramienta funciona dentro de tu navegador. Activá JavaScript para usarla.</p></noscript>
+<form id="datos" novalidate autocomplete="off">
+<fieldset class="fichas">
+<legend>¿Qué va a tener el código?</legend>
+<div class="opciones">
+<label><input type="radio" name="tipo" value="direccion" checked>Dirección</label>
+<label><input type="radio" name="tipo" value="texto">Texto</label>
+<label><input type="radio" name="tipo" value="wifi">Wi-Fi</label>
+<label><input type="radio" name="tipo" value="whatsapp">WhatsApp</label>
+</div>
+</fieldset>
+<fieldset class="grupo" data-tipo="direccion">
+<div class="campo">
+<label for="direccion">Dirección de la página</label>
+<p class="ayuda" id="direccion-ayuda">Por ejemplo: www.example.com/carta</p>
+<input type="text" id="direccion" name="direccion" aria-describedby="direccion-ayuda direccion-error" inputmode="url" autocapitalize="none" spellcheck="false">
+<p class="error" id="direccion-error" data-campo="direccion"></p>
+</div>
+</fieldset>
+<fieldset class="grupo" data-tipo="texto" hidden disabled>
+<div class="campo">
+<label for="texto">Texto</label>
+<p class="ayuda" id="texto-ayuda">Cuanto más corto, más fácil de leer el código.</p>
+<textarea id="texto" name="texto" aria-describedby="texto-ayuda texto-error" ></textarea>
+<p class="error" id="texto-error" data-campo="texto"></p>
+</div>
+</fieldset>
+<fieldset class="grupo" data-tipo="wifi" hidden disabled>
+<div class="campo">
+<label for="red">Nombre de la red</label>
+<p class="ayuda" id="red-ayuda">Igual que aparece en el teléfono, con mayúsculas y espacios.</p>
+<input type="text" id="red" name="red" aria-describedby="red-ayuda red-error" autocapitalize="none" spellcheck="false">
+<p class="error" id="red-error" data-campo="red"></p>
+</div>
+<div>
+<div class="campo">
+<label for="clave">Clave</label>
+<p class="ayuda" id="clave-ayuda">Entre 8 y 63 caracteres.</p>
+<input type="password" id="clave" name="clave" aria-describedby="clave-ayuda clave-error" autocomplete="off" autocapitalize="none" spellcheck="false">
+<p class="error" id="clave-error" data-campo="clave"></p>
+</div>
+<label class="marcar"><input type="checkbox" id="ver-clave">Mostrar la clave</label>
+<label class="marcar"><input type="checkbox" name="abierta">La red no tiene clave</label>
+<label class="marcar"><input type="checkbox" name="oculta">La red está oculta</label>
+</div>
+</fieldset>
+<fieldset class="grupo" data-tipo="whatsapp" hidden disabled>
+<div class="campo">
+<label for="telefono">Número de WhatsApp</label>
+<p class="ayuda" id="telefono-ayuda">Celular uruguayo: 09X XXX XXX. De otro país: con + y el código.</p>
+<input type="tel" id="telefono" name="telefono" aria-describedby="telefono-ayuda telefono-error" >
+<p class="error" id="telefono-error" data-campo="telefono"></p>
+</div>
+<div class="campo">
+<label for="mensaje">Mensaje <span class="opcional">(opcional)</span></label>
+<textarea id="mensaje" name="mensaje" aria-describedby="mensaje-error" ></textarea>
+<p class="error" id="mensaje-error" data-campo="mensaje"></p>
+</div>
+</fieldset>
+<details>
+<summary>Color y resistencia</summary>
+<div class="grupo">
+<div class="campo">
+<label for="nivel">Corrección de errores</label>
+<p class="ayuda" id="nivel-ayuda">Cuánto se puede dañar o tapar sin que deje de leerse. A más corrección, más cuadrados.</p>
+<select id="nivel" name="nivel" aria-describedby="nivel-ayuda">
+<option value="L">Baja: se recupera si se daña un 7 %</option>
+<option value="M" selected>Media: 15 %, para casi todo</option>
+<option value="Q">Alta: 25 %, para etiquetas y exteriores</option>
+<option value="H">Máxima: 30 %, si va a sufrir desgaste</option>
+</select>
+</div>
+<div class="par">
+<div class="campo"><label for="oscuro">Color del código</label><input type="color" id="oscuro" name="oscuro" value="#000000"></div>
+<div class="campo"><label for="claro">Color del fondo</label><input type="color" id="claro" name="claro" value="#ffffff"></div>
+</div>
+</div>
+</details>
+<div class="grupo">
+<div class="acciones"><button class="boton" type="submit">Crear el código QR</button></div>
+<p class="nota">Lo que escribís no sale de tu equipo.</p>
+</div>
+</form>
+</div>
+<div>
+<p class="espera" id="espera">El código aparece acá.</p>
+<div class="resultado" id="resultado" hidden>
+<h2 id="titulo-resultado" tabindex="-1">Tu código QR</h2>
+<div class="dibujo" id="dibujo"></div>
+<div class="acciones">
+<button class="boton claro descargar" type="button" id="svg">Descargar SVG</button>
+<button class="boton claro descargar" type="button" id="png">Descargar PNG</button>
+</div>
+<p id="tamano"></p>
+<div class="aviso" id="contraste" role="status"></div>
+<ul id="avisos" hidden></ul>
+<p id="secreto" hidden>Cualquiera que lea el código conoce la clave. Conviene usarlo con una red para visitas.</p>
+<div>
+<h3>Lo que lleva adentro</h3>
+<p><code id="contenido"></code></p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="seccion">
+<div class="caja prosa">
+<h2>Un código impreso no se puede cambiar</h2>
+<p>El código guarda el contenido adentro. No vence ni depende de nosotros, pero tampoco se corrige: si cambia la dirección o la clave, hay que imprimir otro.</p>
+<p>Si va a un cartel o a un envase, usá una dirección de tu propio sitio. Así podés cambiar la página sin cambiar el código.</p>
+<h2>Antes de imprimir</h2>
+<ol>
+<li>Leelo desde la pantalla con dos teléfonos distintos.</li>
+<li>Imprimí una muestra al tamaño final y probala con la luz del lugar.</li>
+<li>Dejá libre el margen claro de alrededor. Es parte del código.</li>
+<li>Escribí al lado qué abre: «Mirá la carta» o «Conectate al Wi-Fi».</li>
+</ol>
+<h2>¿SVG o PNG?</h2>
+<p>Para una imprenta, SVG: se agranda sin perder nitidez. Para un documento o una publicación, PNG. Mide unos 2400 píxeles de lado y alcanza para imprimir hasta 20 cm.</p>
+<p class="nota">El tamaño mínimo y el contraste mínimo son un criterio nuestro, con margen para impresoras y cámaras comunes. QR Code es una marca registrada de DENSO WAVE.</p>
+</div>
+</section>
+<section class="cierre" aria-labelledby="cierre">
+<div class="caja">
+<h2 id="cierre">¿Todavía no tenés la página a la que lleva el código?</h2>
+<p>Hacemos sitios que se abren bien desde el celular. Te respondemos en un día hábil.</p>
+<a class="boton claro" href="mailto:soporte@emevede.com?subject=Consulta%20desde%20%C3%9Atiles">Escribir a soporte@emevede.com</a>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="caja">
+<a href="/privacidad/">Privacidad</a>
+<a href="https://github.com/emevede/utils-emevede">Código abierto</a>
+</div>
+</footer>
+</body>
+</html>
