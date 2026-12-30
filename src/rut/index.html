@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validador de RUT | Útiles de Emevedé</title>
+<meta name="description" content="Comprobá si un RUT uruguayo está bien escrito antes de facturar. No consulta datos de nadie y funciona sin conexión.">
+<link rel="canonical" href="https://utiles.emevede.com/rut/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Útiles de Emevedé">
+<meta property="og:title" content="Validador de RUT">
+<meta property="og:description" content="Comprobá si un RUT uruguayo está bien escrito antes de facturar. No consulta datos de nadie y funciona sin conexión.">
+<meta property="og:url" content="https://utiles.emevede.com/rut/">
+<meta property="og:image" content="https://utiles.emevede.com/img/redes/rut.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Validador de RUT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/utiles.css">
+<script type="module" src="/js/rut.js"></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="arriba">
+<div class="caja">
+<a href="https://emevede.com"><img src="/img/logotipo.svg" alt="Emevedé" width="118" height="24"></a>
+<a href="/">Herramientas</a>
+</div>
+</header>
+<main id="principal">
+<div class="apertura">
+<div class="caja">
+<h1>Validador de RUT</h1>
+<p class="entrada">Detecta un número mal copiado antes de que termine en una factura.</p>
+</div>
+</div>
+<section class="seccion">
+<div class="caja mesa">
+<div>
+<noscript><p class="aviso"><strong>Hace falta JavaScript</strong>Esta herramienta funciona dentro de tu navegador. Activá JavaScript para usarla.</p></noscript>
+<form id="datos" novalidate autocomplete="off">
+<div class="campo">
+<label for="rut">Número de RUT</label>
+<p class="ayuda" id="rut-ayuda">Son 12 dígitos. Podés pegarlo con espacios, puntos o guiones.</p>
+<input type="text" id="rut" name="rut" aria-describedby="rut-ayuda rut-error" inputmode="numeric">
+<p class="error" id="rut-error" data-campo="rut"></p>
+</div>
+<div class="grupo">
+<div class="acciones"><button class="boton" type="submit">Validar el RUT</button></div>
+<p class="nota">Lo que escribís no sale de tu equipo.</p>
+</div>
+</form>
+</div>
+<div>
+<p class="espera" id="espera">El resultado aparece acá.</p>
+<div class="resultado" id="resultado" hidden>
+<h2 id="titulo-resultado" tabindex="-1">Resultado</h2>
+<div class="aviso" id="cartel" role="status"></div>
+<p id="alcance">Eso no confirma que la empresa exista, que esté activa ni que el número sea de quien te lo dio. Para saberlo, consultá a la <a href="https://www.gub.uy/direccion-general-impositiva/">DGI</a>.</p>
+</div>
+</div>
+</div>
+</section><section class="seccion">
+<div class="caja prosa">
+<h2>Qué comprueba</h2>
+<ul>
+<li>Que tenga 12 dígitos.</li>
+<li>Que empiece con un número de registro del 01 al 22. Los inscriptos desde octubre de 2024 empiezan con 22.</li>
+<li>Que termine en 001 y un dígito verificador.</li>
+<li>Que ese último dígito coincida con los otros once.</li>
+</ul>
+<h2>Qué no comprueba</h2>
+<p>No busca la empresa en ningún registro. Un número puede estar bien formado y no ser de nadie.</p>
+<p>La DGI no publica la cuenta del dígito verificador: la clasificó como reservada en 2024. Usamos la que circula entre programas de facturación. La comparamos con 2921 números de listas publicadas por la Ursea y coincidió en todos.</p>
+<p class="nota">Fuentes: <a href="https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/nueva-numeracion-del-rut">nueva numeración del RUT, DGI</a>; <a href="https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/uruguay-tin.pdf">estructura del RUT, OCDE</a>; <a href="https://www.gub.uy/unidad-acceso-informacion-publica/sites/unidad-acceso-informacion-publica/files/2024-09/RESUAIP24145.pdf">resolución 145/2024 de la Unidad de Acceso a la Información Pública</a>. Consultadas el 30 de diciembre de 2026.</p>
+</div>
+</section>
+<section class="cierre" aria-labelledby="cierre">
+<div class="caja">
+<h2 id="cierre">¿Cargás los datos de tus clientes a mano?</h2>
+<p>Contanos cómo trabajás hoy y te proponemos cómo simplificarlo. Te respondemos en un día hábil.</p>
+<a class="boton claro" href="mailto:soporte@emevede.com?subject=Consulta%20desde%20%C3%9Atiles">Escribir a soporte@emevede.com</a>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="caja">
+<a href="/privacidad/">Privacidad</a>
+<a href="https://github.com/emevede/utils-emevede">Código abierto</a>
+</div>
+</footer>
+</body>
+</html>
