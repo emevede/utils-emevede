@@ -1,5 +1,28 @@
 {
+  "name": "utiles-emevede",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Herramientas útiles de Emevedé. Todo corre en el navegador.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node herramientas/servidor.js",
+    "version": "node herramientas/version.js",
+    "imagenes": "node herramientas/imagenes.js",
+    "test": "node --test 'pruebas/unidad/*.test.js'",
+    "test:navegador": "playwright test",
+    "lighthouse": "node herramientas/lighthouse.js"
+  },
   "devDependencies": {
-    "tailwindcss": "^3.4.3"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "chrome-launcher": "1.2.3",
+    "jsqr": "1.4.0",
+    "lighthouse": "13.9.1",
+    "qrcode-generator": "2.0.4",
+    "zxing-wasm": "3.1.9"
   }
 }

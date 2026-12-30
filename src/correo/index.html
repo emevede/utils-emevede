@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién puede enviar correos con tu nombre? | Útiles de Emevedé</title>
+<meta name="description" content="Revisá si tu dominio está protegido contra correos falsos. Lee SPF y DMARC, y explica qué quieren decir y qué falta.">
+<link rel="canonical" href="https://utiles.emevede.com/correo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Útiles de Emevedé">
+<meta property="og:title" content="¿Quién puede enviar correos con tu nombre?">
+<meta property="og:description" content="Revisá si tu dominio está protegido contra correos falsos. Lee SPF y DMARC, y explica qué quieren decir y qué falta.">
+<meta property="og:url" content="https://utiles.emevede.com/correo/">
+<meta property="og:image" content="https://utiles.emevede.com/img/redes/correo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Quién puede enviar correos con tu nombre?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/utiles.css">
+<script type="module" src="/js/correo.js"></script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="arriba">
+<div class="caja">
+<a href="https://emevede.com"><img src="/img/logotipo.svg" alt="Emevedé" width="118" height="24"></a>
+<a href="/">Herramientas</a>
+</div>
+</header>
+<main id="principal">
+<div class="apertura">
+<div class="caja">
+<h1>¿Quién puede enviar correos con tu nombre?</h1>
+<p class="entrada">Cualquiera puede escribir tu dominio como remitente. Que ese correo llegue depende de dos registros públicos: SPF y DMARC.</p>
+</div>
+</div>
+<section class="seccion">
+<div class="caja mesa">
+<div>
+<noscript><p class="aviso"><strong>Hace falta JavaScript</strong>Esta herramienta funciona dentro de tu navegador. Activá JavaScript para usarla.</p></noscript>
+<form id="datos" novalidate autocomplete="off">
+<div class="campo">
+<label for="dominio">Dominio de tu empresa</label>
+<p class="ayuda" id="dominio-ayuda">Lo que va después de la arroba. Por ejemplo: example.com</p>
+<input type="text" id="dominio" name="dominio" aria-describedby="dominio-ayuda dominio-error" inputmode="url" autocapitalize="none" spellcheck="false">
+<p class="error" id="dominio-error" data-campo="dominio"></p>
+</div>
+<p id="aviso-dns"><strong>Esta herramienta consulta afuera.</strong> Al tocar el botón, tu navegador le pregunta por ese dominio al DNS público de Cloudflare y, si hace falta, al de Google. Si escribís un correo, se envía solo lo que va después de la arroba.</p>
+<div class="grupo">
+<div class="acciones"><button class="boton" type="submit" id="revisar" aria-describedby="aviso-dns">Revisar el dominio</button></div>
+<p id="estado" role="status"></p>
+</div>
+</form>
+</div>
+<div>
+<p class="espera" id="espera">El resultado aparece acá.</p>
+<div class="resultado" id="resultado" hidden>
+<h2 id="titulo-resultado" tabindex="-1">Resultado de <span id="cual"></span></h2>
+<div class="aviso" id="cartel"></div>
+<div class="resultado" id="detalle" hidden>
+<div><h3>La lista de quién puede enviar (SPF)</h3><p id="spf"></p></div>
+<div id="quienes"><h3>Servidores autorizados</h3><ul class="lista" id="autorizados"></ul></div>
+<div><h3>Qué hacer con los correos falsos (DMARC)</h3><p id="dmarc"></p></div>
+<div id="que-hacer"><h3>Cómo seguir</h3><ol id="pasos"></ol></div>
+<details id="ver-registros"><summary>Ver los registros publicados</summary><div class="grupo" id="registros"></div></details>
+<p class="nota">No revisamos la firma DKIM: sus claves no se pueden listar desde afuera. Para confirmarla hay que mirar un correo recibido.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="seccion">
+<div class="caja prosa">
+<h2>Qué mira</h2>
+<ul>
+<li><strong>SPF</strong> es la lista de servidores que pueden enviar con tu dominio.</li>
+<li><strong>DMARC</strong> es la instrucción para quien recibe: qué hacer si un correo no se puede comprobar.</li>
+</ul>
+<p>Los dos están publicados en el DNS, la guía pública de internet. Cualquiera los puede leer.</p>
+<h2>Qué no puede evitar</h2>
+<p>Aun con todo en orden, alguien puede usar un dominio parecido al tuyo, o entrar a una casilla con la clave robada. Para eso hacen falta otras medidas, como la verificación en dos pasos.</p>
+<h2>Si el resultado es incierto</h2>
+<p>El DNS a veces falla o contesta distinto según a quién se le pregunte. Si una respuesta no se puede confirmar, lo decimos. No la contamos como un error tuyo.</p>
+<p class="nota">Normas: <a href="https://www.rfc-editor.org/rfc/rfc7208">SPF, RFC 7208</a> y <a href="https://www.rfc-editor.org/rfc/rfc9989">DMARC, RFC 9989</a>, de mayo de 2026. Consultadas el 30 de diciembre de 2026.</p>
+</div>
+</section>
+<section class="cierre" aria-labelledby="cierre">
+<div class="caja">
+<h2 id="cierre">¿Preferís que lo miremos nosotros?</h2>
+<p>Revisamos quién puede enviar correos con tu dominio y te decimos qué corregir. Te respondemos en un día hábil.</p>
+<a class="boton claro" href="mailto:soporte@emevede.com?subject=Consulta%20desde%20%C3%9Atiles">Escribir a soporte@emevede.com</a>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="caja">
+<a href="/privacidad/">Privacidad</a>
+<a href="https://github.com/emevede/utils-emevede">Código abierto</a>
+</div>
+</footer>
+</body>
+</html>

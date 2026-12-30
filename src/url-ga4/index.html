@@ -1,30 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-UY">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Constructor de URL para Google Analytics 4</title>
-    <link href="../output.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direcciones con UTM para Google Analytics | Útiles de Emevedé</title>
+<meta name="description" content="Armá una dirección con UTM para saber en Google Analytics de dónde vino cada visita. Con ejemplos y errores comunes.">
+<link rel="canonical" href="https://utiles.emevede.com/url-ga4/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Útiles de Emevedé">
+<meta property="og:title" content="Direcciones con UTM para Google Analytics">
+<meta property="og:description" content="Armá una dirección con UTM para saber en Google Analytics de dónde vino cada visita. Con ejemplos y errores comunes.">
+<meta property="og:url" content="https://utiles.emevede.com/url-ga4/">
+<meta property="og:image" content="https://utiles.emevede.com/img/redes/utm.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Direcciones con UTM para Google Analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/utiles.css">
+<script type="module" src="/js/utm.js"></script>
 </head>
-<body class="bg-slate-100 font-sans max-h-screen">
-    <header class="m-2 py-2">
-        <div>
-            <h1 class="text-xl font-bold font-mono text-slate-900 hover:text-slate-700"><a href="https://utiles.emevede.com">Útiles Emevedé</a></h1>
-        </div>
-    </header>
-    <main class="flex flex-col min-h-fit py-14 sm:py-12 bg-slate-50 justify-center relative overflow-hidden">
-        <div class="flex justify-center">
-            <div class="block p-6 shadow-xl bg-white max-w-sm">
-            <h2 class="text-slate-900 text-xl font-medium mb-4">Constructor de URL para Google Analytics 4</h5>
-            <p class="text-slate-700 mb-4">
-                A desarrollar
-            </p>
-            </div>
-        </div>
-    </main>
-    <footer class="max-h-11 m-2 font-medium flex flex-auto">
-        <div class="w-full">Ofrecido por <a href="https://emevede.com" class="text-slate-700 font-bold hover:text-slate-950">Emevedé Soluciones IT</a>. Usamos software libre.</div>
-        <div class="w-fit"><a href="https://github.com/emevede/utils-emevede" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a></div>
-    </footer>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="arriba">
+<div class="caja">
+<a href="https://emevede.com"><img src="/img/logotipo.svg" alt="Emevedé" width="118" height="24"></a>
+<a href="/">Herramientas</a>
+</div>
+</header>
+<main id="principal">
+<div class="apertura">
+<div class="caja">
+<h1>Direcciones con UTM para Google Analytics</h1>
+<p class="entrada">Los UTM son etiquetas que se agregan al final de una dirección. Sirven para saber qué publicación, correo o anuncio trajo cada visita.</p>
+</div>
+</div>
+<section class="seccion">
+<div class="caja mesa">
+<div>
+<noscript><p class="aviso"><strong>Hace falta JavaScript</strong>Esta herramienta funciona dentro de tu navegador. Activá JavaScript para usarla.</p></noscript>
+<form id="datos" novalidate autocomplete="off">
+<div class="campo">
+<label for="direccion">Página a la que querés llevar</label>
+<p class="ayuda" id="direccion-ayuda">Por ejemplo: www.example.com/ofertas</p>
+<input type="text" id="direccion" name="direccion" aria-describedby="direccion-ayuda direccion-error" inputmode="url" autocapitalize="none" spellcheck="false">
+<p class="error" id="direccion-error" data-campo="direccion"></p>
+</div>
+<div class="campo">
+<label for="source">Fuente: dónde está el enlace</label>
+<p class="ayuda" id="source-ayuda">El sitio o la lista. Por ejemplo: instagram</p>
+<input type="text" id="source" name="source" aria-describedby="source-ayuda source-error" autocapitalize="none" spellcheck="false">
+<p class="ayuda" id="source-queda" aria-live="polite"></p>
+<p class="error" id="source-error" data-campo="source"></p>
+</div>
+<div class="campo">
+<label for="medium">Medio: de qué forma llega</label>
+<p class="ayuda" id="medium-ayuda">Por ejemplo: social, email o cpc</p>
+<input type="text" id="medium" name="medium" aria-describedby="medium-ayuda medium-error" autocapitalize="none" spellcheck="false">
+<p class="ayuda" id="medium-queda" aria-live="polite"></p>
+<p class="error" id="medium-error" data-campo="medium"></p>
+</div>
+<div class="campo">
+<label for="campaign">Campaña: por qué lo hacés</label>
+<p class="ayuda" id="campaign-ayuda">Por ejemplo: vuelta-a-clases</p>
+<input type="text" id="campaign" name="campaign" aria-describedby="campaign-ayuda campaign-error" autocapitalize="none" spellcheck="false">
+<p class="ayuda" id="campaign-queda" aria-live="polite"></p>
+<p class="error" id="campaign-error" data-campo="campaign"></p>
+</div>
+<details id="mas">
+<summary>Contenido y término</summary>
+<div class="grupo">
+<div class="campo">
+<label for="content">Contenido <span class="opcional">(opcional)</span></label>
+<p class="ayuda" id="content-ayuda">Para distinguir dos enlaces de la misma campaña. Por ejemplo: historia</p>
+<input type="text" id="content" name="content" aria-describedby="content-ayuda content-error" autocapitalize="none" spellcheck="false">
+<p class="ayuda" id="content-queda" aria-live="polite"></p>
+<p class="error" id="content-error" data-campo="content"></p>
+</div>
+<div class="campo">
+<label for="term">Término <span class="opcional">(opcional)</span></label>
+<p class="ayuda" id="term-ayuda">La palabra clave de un anuncio de búsqueda.</p>
+<input type="text" id="term" name="term" aria-describedby="term-ayuda term-error" autocapitalize="none" spellcheck="false">
+<p class="ayuda" id="term-queda" aria-live="polite"></p>
+<p class="error" id="term-error" data-campo="term"></p>
+</div>
+</div>
+</details>
+<div class="grupo">
+<div class="acciones"><button class="boton" type="submit">Crear la dirección</button></div>
+<p class="nota">Lo que escribís no sale de tu equipo.</p>
+</div>
+</form>
+</div>
+<div>
+<p class="espera" id="espera">La dirección aparece acá.</p>
+<div class="resultado" id="resultado" hidden>
+<h2 id="titulo-resultado" tabindex="-1">Tu dirección</h2>
+<p class="salida" id="salida"></p>
+<ul id="avisos" hidden></ul>
+<div class="acciones">
+<button class="boton claro" type="button" id="copiar">Copiar la dirección</button>
+<button class="boton claro" type="button" id="al-qr">Hacer un código QR</button>
+</div>
+<p>Abrila una vez antes de publicarla y comprobá que llega a la página correcta.</p>
+</div>
+</div>
+</div>
+</section><section class="seccion">
+<div class="caja prosa">
+<h2>Empezá con un ejemplo</h2>
+<p>Completa el formulario con datos de muestra. Después cambiás lo que haga falta.</p>
+<ul class="lista">
+<li><button class="enlace" type="button" data-ejemplo="instagram|social|vuelta-a-clases|historia">Una publicación en Instagram</button></li>
+<li><button class="enlace" type="button" data-ejemplo="boletin|email|vuelta-a-clases|boton">Un correo a tus clientes</button></li>
+<li><button class="enlace" type="button" data-ejemplo="facebook|paid_social|vuelta-a-clases">Un anuncio pago en Facebook</button></li>
+<li><button class="enlace" type="button" data-ejemplo="volante|qr|vuelta-a-clases">Un volante impreso</button></li>
+</ul>
+</div>
+</section>
+<section class="seccion">
+<div class="caja">
+<div class="prosa">
+<h2>Un nombre, siempre escrito igual</h2>
+<p>Google Analytics distingue mayúsculas: «Instagram» e «instagram» aparecen como dos fuentes. Por eso pasamos todo a minúsculas, sin tildes y con guiones en lugar de espacios.</p>
+<p>El medio decide en qué canal se cuenta la visita. Conviene usar los que Google Analytics ya reconoce:</p>
+</div>
+<table class="tabla">
+<thead><tr><th scope="col">Medio</th><th scope="col">Cuándo se usa</th><th scope="col">Canal en Google Analytics</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>social</code></th><td data-l="Cuándo se usa">Publicaciones comunes en redes</td><td data-l="Canal">Resultados orgánicos en redes sociales</td></tr>
+<tr><th scope="row"><code>paid_social</code></th><td data-l="Cuándo se usa">Anuncios en redes</td><td data-l="Canal">Publicidad en redes sociales</td></tr>
+<tr><th scope="row"><code>email</code></th><td data-l="Cuándo se usa">Boletines y correos a clientes</td><td data-l="Canal">Correo electrónico</td></tr>
+<tr><th scope="row"><code>sms</code></th><td data-l="Cuándo se usa">Mensajes de texto</td><td data-l="Canal">SMS</td></tr>
+<tr><th scope="row"><code>qr</code></th><td data-l="Cuándo se usa">Carteles, volantes y envases</td><td data-l="Canal">Sin asignar. Se ve en el informe por fuente y medio</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="seccion">
+<div class="caja prosa">
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>Ponerlos en enlaces de tu propio sitio.</strong> Tapan de dónde vino la visita. Son para enlaces que están afuera.</li>
+<li><strong>Escribir datos de una persona.</strong> Un correo o un teléfono en la dirección queda en los informes y en los historiales. Google Analytics no lo admite.</li>
+<li><strong>Cambiar el nombre a mitad de campaña.</strong> Los resultados quedan partidos en dos.</li>
+<li><strong>Confundir fuente y medio.</strong> La fuente es dónde: instagram. El medio es cómo: social.</li>
+<li><strong>Agregarlos a Google Ads con etiquetado automático.</strong> Google ya identifica esos clics.</li>
+</ul>
+<p class="nota">Fuentes: ayuda de Google Analytics sobre <a href="https://support.google.com/analytics/answer/10917952?hl=es">parámetros UTM</a> y <a href="https://support.google.com/analytics/answer/9756891?hl=es">canales predeterminados</a>. Consultadas el 30 de diciembre de 2026.</p>
+</div>
+</section>
+<section class="cierre" aria-labelledby="cierre">
+<div class="caja">
+<h2 id="cierre">¿Tus anuncios llevan a una página que no convence?</h2>
+<p>Hacemos páginas para anuncios, con una sola oferta y una sola acción. Te respondemos en un día hábil.</p>
+<a class="boton claro" href="mailto:soporte@emevede.com?subject=Consulta%20desde%20%C3%9Atiles">Escribir a soporte@emevede.com</a>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="caja">
+<a href="/privacidad/">Privacidad</a>
+<a href="https://github.com/emevede/utils-emevede">Código abierto</a>
+</div>
+</footer>
 </body>
 </html>
