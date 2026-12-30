@@ -1,0 +1,16 @@
+{
+  "name": "Útiles de Emevedé",
+  "short_name": "Útiles",
+  "description": "Herramientas gratuitas para tu empresa.",
+  "lang": "es-UY",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#20140f",
+  "icons": [
+    { "src": "/img/icono.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
